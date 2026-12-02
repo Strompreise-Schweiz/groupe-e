@@ -26,8 +26,10 @@ Everything is listed in `https://data.strompreise-schweiz.ch/groupe-e/index.json
 
 ## What a household pays
 
-Start here. A product is what a customer pays: energy, grid, metering and fees together, excluding
-VAT. `total.fixed` holds the prices per month, `total.windows` the prices per kWh by time of day.
+Start here. A product is what a customer pays, excluding VAT. `total` holds energy, grid and metering:
+`total.fixed` the prices per month, `total.windows` the prices per kWh by time of day. The regional
+fees depend on where the customer lives and come on top: `regionalFees.cantons` and
+`regionalFees.municipalities` list the entries of your canton and of your municipality as published.
 
 No product yet: no yearly file is configured in `config/source.json`.
 
