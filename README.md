@@ -21,17 +21,16 @@ Everything is listed in `https://data.strompreise-schweiz.ch/groupe-e/index.json
 | `curation/<year>.json` | corrections and products, each with a reason | a person |
 | `data/sources/` | the files of Groupe E, unchanged: the yearly file and in `days/` what the APIs sent | GitHub Actions |
 | `data/tariffs/` | all tariffs, repaired to VSE 1.0.1 and corrected, with the day prices of the dynamic tariffs | GitHub Actions |
-| `data/products/` | what a customer pays: every component and the total | GitHub Actions |
 | [`data/checks.json`](data/checks.json) | what is wrong with all of the above | GitHub Actions |
 
 ## What a household pays
 
-Start here. A product is what a customer pays, excluding VAT. `total` holds energy, grid and metering:
-`total.fixed` the prices per month, `total.windows` the prices per kWh by time of day. The regional
-fees depend on where the customer lives and come on top: `regionalFees.cantons` and
-`regionalFees.municipalities` list the entries of your canton and of your municipality as published.
+Start with `basicSupply` in `https://data.strompreise-schweiz.ch/groupe-e/tariffs/<year>.json`. It names the
+tariffs of a household in the basic supply: electricity, grid, metering and regional fees. Nothing is
+summed. A household pays these tariffs, with every fee entry for its canton and its municipality.
+`from` says who states it: `utility` is the mark `standardBasegroup`, `project` is this project.
 
-No product yet: no yearly file is configured in `config/source.json`.
+There is no yearly file yet: none is configured in `config/source.json`.
 
 ## Tariffs
 
@@ -42,8 +41,8 @@ No product yet: no yearly file is configured in `config/source.json`.
 | Day prices of a dynamic tariff, today and tomorrow | `https://data.strompreise-schweiz.ch/groupe-e/tariffs/current/<tariff>.json` |
 | Day prices of a dynamic tariff, one day | `https://data.strompreise-schweiz.ch/groupe-e/tariffs/<year>/<tariff>/<date>.json` |
 
-The yearly file is the VSE format (OpenAPI 1.0.1) with additional fields: `tariffs[].id`, `products`
-and `_meta` (sources, repairs and corrections). For a dynamic tariff, `prices.dynamic.url` points to
+The yearly file is the VSE format (OpenAPI 1.0.1) with additional fields: `tariffs[].id`, `basicSupply`,
+`products` and `_meta` (sources, repairs and corrections). For a dynamic tariff, `prices.dynamic.url` points to
 its day prices. These are an addition to the yearly file: `tariffs/2026/<tariff>/` holds the days of
 the tariff `<tariff>` in `tariffs/2026.json`.
 
